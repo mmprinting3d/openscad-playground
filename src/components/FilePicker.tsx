@@ -191,6 +191,7 @@ export default function FilePicker({className, style}: {className?: string, styl
       <TreeSelect 
           className={className}
           title='OpenSCAD Playground Files'
+          placeholder="Choose a file"
           value={state.params.activePath}
           resetFilterOnHide={true}
           filterBy="key"

@@ -87,9 +87,7 @@ export default function EditorPanel({className, style}: {className?: string, sty
       // width: '100%', height: '100%',
       ...(style ?? {})
     }}>
-      <div className='flex flex-row gap-2' style={{
-        margin: '5px',
-      }}>
+      <div className='editor-toolbar flex flex-row gap-2'>
           
         <Menu model={[
           {
@@ -149,7 +147,7 @@ export default function EditorPanel({className, style}: {className?: string, sty
             command: () => editor?.trigger(state.params.activePath, 'actions.find', null),
           },
         ] as MenuItem[]} popup ref={menu} />
-        <Button title="Editor menu" rounded text icon="pi pi-ellipsis-h" onClick={(e) => menu.current && menu.current.toggle(e)} />
+        <Button title="Editor menu" aria-label="Editor menu" rounded text icon="pi pi-ellipsis-h" onClick={(e) => menu.current && menu.current.toggle(e)} />
         
         <FilePicker 
             style={{

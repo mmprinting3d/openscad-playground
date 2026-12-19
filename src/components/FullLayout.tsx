@@ -54,9 +54,7 @@ export default function FullLayout({viewerRef}: {viewerRef?: React.Ref<ViewerPan
   }
 
   return (
-    <div className='flex flex-column' style={{
-        flex: 1,
-      }}>
+    <div className='app-shell flex flex-column' style={{flex: 1}}>
       
       <PanelSwitcher />
 

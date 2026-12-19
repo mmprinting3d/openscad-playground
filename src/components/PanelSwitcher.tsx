@@ -22,22 +22,24 @@ export default function PanelSwitcher() {
   const multiTargets = singleTargets;
 
   return (
-    <div className="">
-      <div className='flex flex-row' style={{
-        margin: '5px',
-        position: 'relative',
-      }}>
+    <div className="app-toolbar">
+      <div className="app-brand" aria-label="OpenSCAD Playground">
+        <span className="app-brand-mark"><i className="pi pi-cube" /></span>
+        <span className="app-brand-copy">
+          <strong>OpenSCAD</strong>
+          <small>Playground</small>
+        </span>
+      </div>
+
+      <div className="panel-switcher" aria-label="Workspace panels">
 
         {state.view.layout.mode === 'multi'
-          ?   <div className='flex flex-row gap-1' style={{
-            justifyContent: 'center',
-            flex: 1,
-            margin: '5px'
-          }}>
+          ?   <div className="multi-panel-switcher">
                 {multiTargets.map(({icon, label, id}) => 
                   <ToggleButton
                     key={id}
                     checked={(state.view.layout as any)[id]}
+                    className="panel-toggle"
                     onLabel={label}
                     offLabel={label}
                     onIcon={icon}

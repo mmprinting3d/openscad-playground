@@ -37,6 +37,18 @@ export default function Footer({style}: {style?: CSSProperties}) {
 
 
   const maxMarkerSeverity = markers.length == 0 ? undefined : markers.map(m => m.severity).reduce((a, b) => Math.max(a, b));
+  const statusText = state.checkingSyntax
+    ? 'Checking syntax'
+    : state.rendering
+    ? 'Rendering model'
+    : state.previewing
+      ? 'Updating preview'
+      : state.exporting
+        ? 'Preparing download'
+        : state.output
+          ? 'Ready'
+          : 'Waiting for preview';
+  const activeStatus = state.checkingSyntax || state.rendering || state.previewing || state.exporting;
   
   return <>
     <ProgressBar mode="indeterminate"
@@ -47,11 +59,17 @@ export default function Footer({style}: {style?: CSSProperties}) {
                       ? 'visible' : 'hidden',
                     height: '6px' }}></ProgressBar>
       
-    <div className="flex flex-row gap-1" style={{
+    <div className="app-footer flex flex-row gap-1" style={{
         alignItems: 'center',
-        margin: '5px',
         ...(style ?? {})
     }}>
+      <div className={`app-status ${state.output && !activeStatus ? 'is-ready' : ''}`}
+           title={statusText}
+           role="status"
+           aria-live="polite">
+        <span className="app-status-dot" />
+        <span>{statusText}</span>
+      </div>
       {state.output && !state.output.isPreview
         ? (
             <ExportButton />
